@@ -33,10 +33,10 @@
     return 'badge-' + badge.toLowerCase().replace(/[^a-z0-9]/g, '');
   }
 
-  function buildVenueBadges(venue_badge) {
+  function buildVenueBadges(venue_badge, oral) {
     const badges = Array.isArray(venue_badge) ? venue_badge : [venue_badge];
     return badges.map(b =>
-      `<span class="venue-badge ${badgeClass(b)}">${b}</span>`
+      `<span class="venue-badge ${badgeClass(b)}">${b}${b === oral ? '<span class="badge-oral"> · Oral Presentation</span>' : ''}</span>`
     ).join('');
   }
 
@@ -163,6 +163,7 @@
 
     function startAuto() {
       stopAuto();
+      if (opts.autoAdvance === false) return;  // manual navigation only
       autoTimer = setInterval(() => {
         if (!isHovered && isInView && isPageFocused() && !isAbstractPanelOpen() && !isOverlayOpen()) navigate(1);
       }, 7000);
@@ -182,7 +183,7 @@
           <div class="cf-card-body">
             <div class="cf-card-badges">
               <div class="cf-badges-venue">
-                ${buildVenueBadges(item.venue_badge)}
+                ${buildVenueBadges(item.venue_badge, item.oral)}
               </div>
               <div class="cf-badges-areas">
                 ${buildAreaTags(item.areas)}
@@ -432,6 +433,7 @@
       dotsId: 'proj-dots',
       items:  PROJECTS,
       type:   'proj',
+      autoAdvance: false,
     });
     if (projCf) { projCf.build(PROJECTS); projCf.startAuto(); }
 

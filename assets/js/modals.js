@@ -49,13 +49,14 @@
     return map[area] || 'repr';
   }
 
-  function venueBadgeHTML(badge, venue) {
+  function venueBadgeHTML(badge, venue, oral) {
+    const oralHTML = b => b === oral ? '<span class="badge-oral"> · Oral Presentation</span>' : '';
     if (Array.isArray(badge)) {
       return badge.map((b, i) =>
-        `<span class="venue-badge badge-${b.toLowerCase().replace(/[^a-z0-9]/g, '')}">${i === 0 ? venue : b}</span>`
+        `<span class="venue-badge badge-${b.toLowerCase().replace(/[^a-z0-9]/g, '')}">${i === 0 ? venue : b}${oralHTML(b)}</span>`
       ).join('');
     }
-    return `<span class="venue-badge badge-${badge.toLowerCase().replace(/[^a-z0-9]/g, '')}">${venue}</span>`;
+    return `<span class="venue-badge badge-${badge.toLowerCase().replace(/[^a-z0-9]/g, '')}">${venue}${oralHTML(badge)}</span>`;
   }
 
   function linksHTML(links) {
@@ -88,7 +89,7 @@
       <img class="modal-image" src="${pub.image}" alt="${pub.title}" loading="lazy" />
       <div class="modal-meta modal-meta-stacked">
         <div class="modal-meta-row modal-meta-venue">
-          ${venueBadgeHTML(pub.venue_badge, pub.venue)}
+          ${venueBadgeHTML(pub.venue_badge, pub.venue, pub.oral)}
         </div>
         <div class="modal-meta-row modal-meta-areas">
           ${areaTagsHTML(pub.areas)}

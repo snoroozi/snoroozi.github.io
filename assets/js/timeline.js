@@ -89,8 +89,14 @@
       div.style.left  = (x - ENTRY_W / 2) + 'px';
       div.style.width = ENTRY_W + 'px';
 
+      // Optional wider card (entry.card_width), kept centred on its node
+      const cardW     = Math.max(ENTRY_W, entry.card_width || 0);
+      const cardStyle = cardW > ENTRY_W
+        ? ` style="width:${cardW}px;left:${(ENTRY_W - cardW) / 2}px"`
+        : '';
+
       const cardHTML = `
-        <div class="timeline-card" data-timeline-id="${entry.id}">
+        <div class="timeline-card" data-timeline-id="${entry.id}"${cardStyle}>
           <img class="timeline-logo" src="${entry.logo}" alt="${entry.full_name}"
                onerror="this.style.display='none'" loading="lazy" />
           <div class="timeline-card-label">${entry.label}</div>
